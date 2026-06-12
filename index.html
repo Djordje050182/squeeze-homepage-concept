@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Squeeze Group — Accounting, Freshly Squeezed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple:#c1adea;
+    --purple-deep:#b09ade;
+    --orange:#f06236;
+    --orange-soft:#f17347;
+    --ink:#332e2a;
+    --cream:#f5f1e8;
+    --mint:#eefbf5;
+    --leaf:#4d6b3c;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Hanken Grotesk',system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--purple);
+  }
+
+  /* ============ HEADER ============ */
+  header{
+    background:#fff;
+    border-bottom:2px solid var(--ink);
+    position:relative;
+    z-index:20;
+  }
+  .header-inner{
+    max-width:1280px;margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 28px;
+  }
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+  .logo svg{width:58px;height:58px;flex-shrink:0}
+  .wordmark{line-height:1}
+  .wordmark .w1{font-size:30px;font-weight:800;letter-spacing:-0.5px;display:block}
+  .wordmark .w2{font-size:15px;font-weight:700;color:var(--orange);display:block;margin-top:1px}
+  nav ul{display:flex;list-style:none;gap:38px;align-items:center}
+  nav a{
+    text-decoration:none;color:var(--ink);
+    font-weight:700;font-size:17px;
+  }
+  nav a:hover{color:var(--orange)}
+  .caret{display:inline-block;margin-left:5px;font-size:11px;vertical-align:1px}
+  .burger{
+    display:none;background:none;border:none;cursor:pointer;padding:8px;
+  }
+  .burger span{display:block;width:26px;height:3px;background:var(--ink);margin:5px 0;border-radius:2px;transition:.25s}
+  .burger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+  .burger.open span:nth-child(2){opacity:0}
+  .burger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    min-height:calc(100vh - 90px);
+    display:flex;align-items:center;
+  }
+  .ribbon{
+    position:absolute;inset:0;width:100%;height:100%;
+    pointer-events:none;z-index:1;
+  }
+  .hero-inner{
+    position:relative;z-index:2;
+    max-width:1280px;margin:0 auto;
+    display:grid;grid-template-columns:1.05fr 0.95fr;
+    align-items:center;gap:24px;
+    padding:48px 28px 64px;
+    width:100%;
+  }
+
+  .headline{
+    font-weight:800;
+    font-size:clamp(44px, 6.2vw, 88px);
+    line-height:1.04;
+    letter-spacing:-1.5px;
+    min-height:3.2em;
+  }
+  .headline .line{display:block}
+  .headline .accent{color:var(--cream)}
+
+  .sub{
+    margin-top:26px;
+    font-size:clamp(17px, 1.6vw, 22px);
+    font-weight:600;
+    max-width:34em;
+    line-height:1.45;
+  }
+
+  /* drop-in animation, re-triggered by JS */
+  .anim-in .line, .anim-in .sub-text{
+    animation:dropIn .45s cubic-bezier(.2,.9,.3,1.2) both;
+  }
+  .anim-in .line:nth-child(2){animation-delay:.07s}
+  .anim-in .line:nth-child(3){animation-delay:.14s}
+  .anim-in .sub-text{animation-delay:.22s}
+  @keyframes dropIn{
+    from{opacity:0;transform:translateY(-14px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+
+  .ctas{display:flex;gap:22px;margin-top:36px;flex-wrap:wrap}
+  .btn{
+    font-family:inherit;font-weight:700;font-size:18px;
+    padding:18px 42px;
+    border:2.5px solid var(--ink);
+    border-radius:8px;
+    box-shadow:7px 7px 0 var(--ink);
+    cursor:pointer;
+    transition:transform .12s, box-shadow .12s;
+    text-decoration:none;display:inline-block;color:var(--ink);
+  }
+  .btn:hover{transform:translate(3px,3px);box-shadow:4px 4px 0 var(--ink)}
+  .btn:active{transform:translate(7px,7px);box-shadow:0 0 0 var(--ink)}
+  .btn-orange{background:var(--orange);color:#fff}
+  .btn-mint{background:var(--mint)}
+
+  /* ============ TAGLINE SWITCHER ============ */
+  .switcher{
+    margin-top:44px;
+    display:inline-flex;align-items:center;gap:16px;
+    background:rgba(255,255,255,.28);
+    border:2px solid var(--ink);
+    border-radius:999px;
+    padding:8px 14px;
+    backdrop-filter:blur(2px);
+  }
+  .sw-arrow{
+    background:var(--ink);color:var(--cream);
+    border:none;border-radius:50%;
+    width:38px;height:38px;
+    font-size:18px;font-weight:800;
+    cursor:pointer;line-height:1;
+    transition:transform .12s, background .12s;
+    font-family:inherit;
+  }
+  .sw-arrow:hover{background:var(--orange);transform:scale(1.08)}
+  .sw-label{
+    font-weight:700;font-size:14px;letter-spacing:.4px;
+    text-transform:uppercase;
+    white-space:nowrap;
+  }
+  .dots{display:flex;gap:8px;align-items:center}
+  .dot{
+    width:11px;height:11px;border-radius:50%;
+    border:2px solid var(--ink);background:transparent;
+    cursor:pointer;padding:0;transition:background .15s, transform .15s;
+  }
+  .dot.active{background:var(--orange);transform:scale(1.25)}
+
+  /* ============ ORANGE ILLUSTRATION ============ */
+  .orange-wrap{
+    position:relative;z-index:2;
+    display:flex;justify-content:center;align-items:flex-start;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+    user-select:none;
+  }
+  .orange-wrap svg{width:min(100%, 560px);height:auto;overflow:visible}
+  .orange-sway{
+    transform-origin:51% 27%;
+    animation:sway 5s ease-in-out infinite;
+  }
+  @keyframes sway{
+    0%,100%{transform:rotate(-2.4deg) translateY(0)}
+    25%{transform:rotate(0deg) translateY(4px)}
+    50%{transform:rotate(2.4deg) translateY(0)}
+    75%{transform:rotate(0deg) translateY(4px)}
+  }
+  .orange-body{transform-origin:50% 30%;}
+  .squeeze .orange-body{animation:squish .5s cubic-bezier(.3,1.4,.4,1) both}
+  @keyframes squish{
+    0%{transform:scale(1,1)}
+    30%{transform:scale(1.18,.78)}
+    55%{transform:scale(.9,1.12)}
+    75%{transform:scale(1.06,.95)}
+    100%{transform:scale(1,1)}
+  }
+  .orange-hint{
+    position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);
+    font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
+    opacity:.55;white-space:nowrap;
+  }
+
+  /* ============ FOOTER NOTE ============ */
+  .note{
+    background:var(--ink);color:var(--cream);
+    text-align:center;
+    padding:14px 20px;
+    font-size:14px;font-weight:600;letter-spacing:.3px;
+  }
+  .note b{color:var(--orange-soft)}
+
+  /* ============ MOBILE ============ */
+  @media (max-width:900px){
+    nav ul{
+      display:none;
+      position:absolute;left:0;right:0;top:100%;
+      background:#fff;border-bottom:2px solid var(--ink);
+      flex-direction:column;gap:0;padding:8px 0;
+    }
+    nav ul.show{display:flex}
+    nav li{width:100%;text-align:center}
+    nav a{display:block;padding:14px 0;font-size:18px}
+    .burger{display:block}
+
+    .hero-inner{
+      grid-template-columns:1fr;
+      padding:36px 22px 56px;
+      gap:8px;
+    }
+    .headline{min-height:0}
+    .orange-wrap{order:-1;margin-bottom:-8px}
+    .orange-wrap svg{width:min(72vw, 340px)}
+    .ctas{margin-top:28px;gap:16px}
+    .btn{padding:16px 28px;font-size:16px;flex:1;text-align:center;min-width:140px}
+    .switcher{margin-top:34px;width:100%;justify-content:space-between;gap:8px}
+    .sw-label{font-size:12px}
+    .logo svg{width:46px;height:46px}
+    .wordmark .w1{font-size:24px}
+    .wordmark .w2{font-size:12px}
+  }
+  @media (max-width:420px){
+    .ctas .btn{flex:1 1 100%}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .anim-in .line,.anim-in .sub-text,.squeeze .orange-body,.orange-sway{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#" aria-label="Squeeze Group home">
+      <!-- logo orange -->
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <ellipse cx="50" cy="88" rx="34" ry="8" fill="#332e2a"/>
+        <circle cx="50" cy="48" r="38" fill="#f06236" stroke="#332e2a" stroke-width="5"/>
+        <path d="M50 10 q-4 -8 4 -10" fill="none" stroke="#332e2a" stroke-width="5" stroke-linecap="round"/>
+        <path d="M36 38 q4 5 8 0" fill="none" stroke="#332e2a" stroke-width="4" stroke-linecap="round"/>
+        <path d="M56 34 q4 5 8 0" fill="none" stroke="#332e2a" stroke-width="4" stroke-linecap="round"/>
+        <path d="M46 58 q4 5 8 0" fill="none" stroke="#332e2a" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <span class="wordmark">
+        <span class="w1">Squeeze</span>
+        <span class="w2">Group</span>
+      </span>
+    </a>
+    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav>
+      <ul id="navList">
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Our Services<span class="caret">▼</span></a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Contact Squeeze</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <!-- looping ribbon behind everything -->
+  <svg class="ribbon" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M-60 430 C 260 330, 620 380, 900 520 C 1010 575, 1060 680, 980 720 C 900 760, 850 660, 950 590 C 1080 500, 1280 540, 1520 640"
+          fill="none" stroke="#f17347" stroke-opacity="0.42" stroke-width="46" stroke-linecap="round"/>
+  </svg>
+
+  <div class="hero-inner">
+    <div class="copy">
+      <h1 class="headline" id="headline" aria-live="polite"></h1>
+      <p class="sub"><span class="sub-text" id="subText"></span></p>
+
+      <div class="ctas">
+        <a class="btn btn-orange" href="https://squeezegroup.com" target="_blank" rel="noopener">Let's Talk</a>
+        <a class="btn btn-mint" href="https://squeezegroup.com" target="_blank" rel="noopener">Explore Services</a>
+      </div>
+
+      <div class="switcher" role="group" aria-label="Try another tagline">
+        <button class="sw-arrow" id="prevBtn" aria-label="Previous tagline">‹</button>
+        <span class="sw-label">Try another squeeze</span>
+        <div class="dots" id="dots"></div>
+        <button class="sw-arrow" id="nextBtn" aria-label="Next tagline">›</button>
+      </div>
+    </div>
+
+    <div class="orange-wrap" id="orangeWrap" title="Give it a squeeze">
+      <!-- hero orange on a branch -->
+      <svg viewBox="0 0 560 620" aria-hidden="true">
+        <!-- branch -->
+        <g stroke="#332e2a" stroke-width="9" stroke-linecap="round" fill="none">
+          <path d="M300 8 C 310 70, 295 120, 285 170"/>
+          <path d="M305 40 C 250 30, 200 45, 160 80"/>
+          <path d="M308 70 C 370 60, 430 80, 470 120"/>
+        </g>
+        <!-- leaves -->
+        <g fill="#4d6b3c" stroke="#332e2a" stroke-width="8" stroke-linejoin="round">
+          <path d="M160 80 C 110 50, 60 55, 30 90 C 70 115, 125 110, 160 80 Z"/>
+          <path d="M205 42 C 175 5, 130 -5, 95 10 C 115 50, 165 62, 205 42 Z"/>
+          <path d="M470 120 C 510 90, 545 95, 558 130 C 525 155, 485 148, 470 120 Z"/>
+          <path d="M420 85 C 445 40, 490 25, 530 40 C 515 90, 462 105, 420 85 Z"/>
+          <path d="M250 110 C 215 90, 175 95, 150 125 C 185 150, 228 140, 250 110 Z"/>
+        </g>
+        <!-- orange body (sways gently, squeezable) -->
+        <g class="orange-sway">
+        <g class="orange-body">
+          <!-- stem + calyx -->
+          <path d="M285 170 C 282 185, 284 195, 286 205" stroke="#332e2a" stroke-width="9" stroke-linecap="round" fill="none"/>
+          <path d="M286 200 l-16 -8 10 14 -18 2 16 8 -12 10 18 -2 -4 16 12 -12 8 14 4 -16 16 6 -10 -14 16 -6 -18 -4 6 -16 -14 10 -4 -14 -6 16 Z"
+                fill="#4d6b3c" stroke="#332e2a" stroke-width="6" stroke-linejoin="round"/>
+          <!-- fruit -->
+          <circle cx="290" cy="400" r="195" fill="#f06236" stroke="#332e2a" stroke-width="10"/>
+          <!-- highlight -->
+          <path d="M150 480 a 175 175 0 0 0 60 70" fill="none" stroke="#ff9e3d" stroke-width="16" stroke-linecap="round" opacity=".85"/>
+          <!-- face: closed happy eyes -->
+          <path d="M250 330 q11 14 22 0" fill="none" stroke="#332e2a" stroke-width="9" stroke-linecap="round"/>
+          <path d="M345 360 q11 14 22 0" fill="none" stroke="#332e2a" stroke-width="9" stroke-linecap="round"/>
+          <path d="M290 470 q11 14 22 0" fill="none" stroke="#332e2a" stroke-width="9" stroke-linecap="round"/>
+        </g>
+        </g>
+      </svg>
+      <span class="orange-hint">↑ tap the orange</span>
+    </div>
+  </div>
+</section>
+
+<div class="note">
+  Mocked up by <b>Helena</b> — tap the orange (or the arrows) to mix the message 🍊
+</div>
+
+<script>
+  const taglines = [
+    {
+      lines: ["Smart AI.", "Real people."],
+      accent: "Zero pulp.",
+      sub: "Accounting powered by clever technology and delivered by humans who care – with none of the bits you don't need"
+    },
+    {
+      lines: ["Big tech.", "Bigger hearts."],
+      accent: "Best results.",
+      sub: "Technology that does the heavy lifting, people who genuinely get to know your business, and numbers that move you forward"
+    },
+    {
+      lines: ["Fast tech.", "Friendly faces."],
+      accent: "Fresh thinking.",
+      sub: "Modern accounting for business owners who'd rather spend their time growing than chasing the books"
+    }
+  ];
+
+  const headline = document.getElementById('headline');
+  const subText  = document.getElementById('subText');
+  const copy     = document.querySelector('.copy');
+  const dotsEl   = document.getElementById('dots');
+  let current = 0;
+
+  taglines.forEach((_, i) => {
+    const d = document.createElement('button');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.setAttribute('aria-label', 'Tagline ' + (i + 1));
+    d.addEventListener('click', () => show(i));
+    dotsEl.appendChild(d);
+  });
+
+  function show(i){
+    current = (i + taglines.length) % taglines.length;
+    const t = taglines[current];
+
+    headline.innerHTML =
+      t.lines.map(l => `<span class="line">${l}</span>`).join('') +
+      `<span class="line accent">${t.accent}</span>`;
+    subText.textContent = t.sub;
+
+    dotsEl.querySelectorAll('.dot').forEach((d, j) =>
+      d.classList.toggle('active', j === current));
+
+    copy.classList.remove('anim-in');
+    void copy.offsetWidth; // restart animation
+    copy.classList.add('anim-in');
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', () => show(current - 1));
+  document.getElementById('nextBtn').addEventListener('click', () => show(current + 1));
+
+  const orangeWrap = document.getElementById('orangeWrap');
+  orangeWrap.addEventListener('click', () => {
+    orangeWrap.classList.remove('squeeze');
+    void orangeWrap.offsetWidth;
+    orangeWrap.classList.add('squeeze');
+    show(current + 1);
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') show(current + 1);
+    if (e.key === 'ArrowLeft')  show(current - 1);
+  });
+
+  const burger = document.getElementById('burger');
+  const navList = document.getElementById('navList');
+  burger.addEventListener('click', () => {
+    const open = navList.classList.toggle('show');
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+  });
+
+  show(0);
+</script>
+</body>
+</html>
